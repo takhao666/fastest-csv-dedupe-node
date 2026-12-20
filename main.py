@@ -12,7 +12,7 @@ import os
 
 CODE = """import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
-// Fast CSV dedupe: one pass, a Set of whole lines, first occurrence wins.
+// Fast CSV dedupe: one O(n) pass, a Set of whole lines, first wins.
 const id = readdirSync('/input').find((f) => f.endsWith('.in')).slice(0, -3);
 const lines = readFileSync(`/input/${id}.in`, 'utf8').split('\\n');
 if (lines.at(-1) === '') lines.pop(); // ignore a single trailing empty line
